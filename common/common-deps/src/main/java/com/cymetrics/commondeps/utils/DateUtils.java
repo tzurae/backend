@@ -11,9 +11,9 @@ import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-public class DateUtil {
+public class DateUtils {
 
-    private static final Logger logger = LoggerFactory.getLogger(CookieUtils.class);
+    private static final Logger logger = LoggerFactory.getLogger(DateUtils.class);
     /**
      * Base ISO 8601 Date format yyyyMMdd i.e., 20021225 for the 25th day of December in the year 2002
      */
@@ -27,16 +27,16 @@ public class DateUtil {
     /**
      * yyyy-MM-dd hh:mm:ss
      */
-    public static String DATETIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
-    public static String DATE_PATTERN = "yyyyMMddHHmmss";
+    public static final String DATETIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
+    public static final String DATE_PATTERN = "yyyyMMddHHmmss";
    
     /**
      * 则个
      */
-    private static boolean LENIENT_DATE = false;
+    private static final boolean LENIENT_DATE = false;
 
-    public static final String dateIncrease(String isoString, String fmt,
-                                            int field, int amount) {
+    public static String dateIncrease(String isoString, String fmt,
+                                      int field, int amount) {
         try {
             Calendar cal = GregorianCalendar.getInstance(TimeZone.getTimeZone("GMT"));
             cal.setTime(stringToDate(isoString, fmt, true));
@@ -51,16 +51,23 @@ public class DateUtil {
         }
     }
 
-    public static final String roll(String isoString, String fmt, int field,
-                                    boolean up) throws ParseException {
-        Calendar cal = GregorianCalendar.getInstance(TimeZone.getTimeZone(
-                "GMT"));
-        cal.setTime(stringToDate(isoString, fmt));
-        cal.roll(field, up);
-        return dateToString(cal.getTime(), fmt);
+    public static String roll(String isoString, String fmt, int field,
+                              boolean up) {
+        try {
+            Calendar cal = GregorianCalendar.getInstance(TimeZone.getTimeZone("GMT"));
+            cal.setTime(stringToDate(isoString, fmt));
+            cal.roll(field, up);
+            return dateToString(cal.getTime(), fmt);
+        } catch (IllegalArgumentException e) {
+            logger.error("Invalid date format or field: {}", fmt, e);
+            return null;
+        } catch (NullPointerException e) {
+            logger.error("Null argument provided", e);
+            return null;
+        }
     }
 
-    public static final String roll(String isoString, int field, boolean up) throws
+    public static String roll(String isoString, int field, boolean up) throws
             ParseException {
 
         return roll(isoString, DATETIME_PATTERN, field, up);
@@ -72,7 +79,7 @@ public class DateUtil {
             return null;
         }
 
-        DateFormat df = null;
+        DateFormat df;
 
         try {
             if (format == null) {
@@ -133,9 +140,7 @@ public class DateUtil {
 
     public static Date getCurrentDateTime() {
         Calendar calNow = Calendar.getInstance();
-        Date dtNow = calNow.getTime();
-
-        return dtNow;
+        return calNow.getTime();
     }
 
     public static String getCurrentDateString(String pattern) {
@@ -203,36 +208,32 @@ public class DateUtil {
     public static String getYear(Date date) {
         SimpleDateFormat formater = new SimpleDateFormat(
                 "yyyy");
-        String cur_year = formater.format(date);
-        return cur_year;
+        return formater.format(date);
     }
 
     public static String getMonth(Date date) {
         SimpleDateFormat formater = new SimpleDateFormat(
                 "MM");
-        String cur_month = formater.format(date);
-        return cur_month;
+        return formater.format(date);
     }
 
     public static String getDay(Date date) {
         SimpleDateFormat formater = new SimpleDateFormat(
                 "dd");
-        String cur_day = formater.format(date);
-        return cur_day;
+        return formater.format(date);
     }
     
     public static int getDayInt(Date date) {
         SimpleDateFormat formater = new SimpleDateFormat(
                 "dd");
         String cur_day = formater.format(date);
-        return Integer.valueOf(cur_day);
+        return Integer.parseInt(cur_day);
     }
     
     public static String getHour(Date date) {
         SimpleDateFormat formater = new SimpleDateFormat(
                 "HH");
-        String cur_day = formater.format(date);
-        return cur_day;
+        return formater.format(date);
     }    
 
     public static int getMinsFromDate(Date dt) {
@@ -245,7 +246,7 @@ public class DateUtil {
 
     public static Date convertToDate(String str, boolean isExpiry) {
         SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-        Date dt = null;
+        Date dt;
         try {
             dt = fmt.parse(str);
         } catch (ParseException ex) {
@@ -288,24 +289,24 @@ public class DateUtil {
         return dt;
     }
 
-    public static String dateFromat(Date date, int minute) {
+    public static String dateFormat(Date date, int minute) {
         String dateFormat = null;
         int year = Integer.parseInt(getYear(date));
         int month = Integer.parseInt(getMonth(date));
         int day = Integer.parseInt(getDay(date));
         int hour = minute / 60;
         int min = minute % 60;
-        dateFormat = String.valueOf(year)
+        dateFormat = year
                      +
                      (month > 9 ? String.valueOf(month) :
-                      "0" + String.valueOf(month))
+                      "0" + month)
                      +
-                     (day > 9 ? String.valueOf(day) : "0" + String.valueOf(day))
+                     (day > 9 ? String.valueOf(day) : "0" + day)
                      + " "
                      +
-                     (hour > 9 ? String.valueOf(hour) : "0" + String.valueOf(hour))
+                     (hour > 9 ? String.valueOf(hour) : "0" + hour)
                      +
-                     (min > 9 ? String.valueOf(min) : "0" + String.valueOf(min))
+                     (min > 9 ? String.valueOf(min) : "0" + min)
                      + "00";
         return dateFormat;
     }
@@ -321,10 +322,9 @@ public class DateUtil {
 		Calendar calendarFirst = Calendar.getInstance();
 		calendarFirst = Calendar.getInstance();  
         calendarFirst.add(Calendar.MONTH, 0);  
-        calendarFirst.set(Calendar.DAY_OF_MONTH, 1);  
-        String firstDate = format.format(calendarFirst.getTime()); 
-        
-        return firstDate;
+        calendarFirst.set(Calendar.DAY_OF_MONTH, 1);
+
+        return format.format(calendarFirst.getTime());
     }
     
     public static String getLastDateOfThisMonth() {
@@ -333,13 +333,12 @@ public class DateUtil {
 		Calendar calendarLast = Calendar.getInstance();
 		calendarLast.setTime(new Date());
 		calendarLast.getActualMaximum(Calendar.DAY_OF_MONTH);
-		
-		String lastDate = format.format(calendarLast.getTime());  
-		return lastDate;
+
+        return format.format(calendarLast.getTime());
     }
     
 	public static boolean isValidDate(String strDate, String formatter) {
-        SimpleDateFormat sdf = null;
+        SimpleDateFormat sdf;
         ParsePosition pos = new ParsePosition(0);
 
         if (StringUtils.isBlank(strDate) || StringUtils.isBlank(formatter)) {
@@ -352,10 +351,7 @@ public class DateUtil {
             if (date == null) {
                 return false;
             } else {
-                if (pos.getIndex() > sdf.format(date).length()) {
-                    return false;
-                }
-                return true;
+                return pos.getIndex() <= sdf.format(date).length();
             }
         } catch (IllegalArgumentException e) {
             logger.error("Invalid date format: {}", formatter, e);
@@ -370,7 +366,7 @@ public class DateUtil {
 	{
 //    	String timeDir=DateUtil.dateToString(new Date(),DateUtil.ISO_EXPANDED_DATE_FORMAT);
 //		System.out.println(timeDir);
-    	boolean flag = DateUtil.isValidDate("1990-10-32", DateUtil.ISO_EXPANDED_DATE_FORMAT);
+    	boolean flag = DateUtils.isValidDate("1990-10-32", DateUtils.ISO_EXPANDED_DATE_FORMAT);
     	System.out.println(flag);
 	}
     

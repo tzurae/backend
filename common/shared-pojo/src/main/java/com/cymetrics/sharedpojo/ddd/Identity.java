@@ -1,2 +1,13 @@
-package com.cymetrics.sharedpojo.ddd;public interface Identity {
+package com.cymetrics.sharedpojo.ddd;
+
+import java.io.Serializable;
+
+public interface Identity<T> extends Serializable {
+
+    T value();
+
+    boolean isEmpty();
+
+    T emptyId();
+
 }

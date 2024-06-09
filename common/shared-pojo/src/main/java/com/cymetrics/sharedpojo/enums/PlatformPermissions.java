@@ -1,6 +1,6 @@
 package com.cymetrics.sharedpojo.enums;
 
-public enum Platform {
+public enum PlatformPermissions {
     VAS,
     EAS,
     BOTH

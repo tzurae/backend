@@ -1,2 +1,7 @@
-package com.cymetrics.sharedpojo.ddd;public class RandomIdentity {
+package com.cymetrics.sharedpojo.ddd;
+
+public interface RandomIdentity<T> {
+
+    T next();
+
 }
