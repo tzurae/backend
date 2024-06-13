@@ -2,8 +2,10 @@ package com.cymetrics.partner.domains.valueobjects;
 
 import com.cymetrics.sharedpojo.ddd.DomainIdentity;
 
+import javax.persistence.Embeddable;
 import java.io.Serial;
 
+@Embeddable
 public final class PartnerId extends DomainIdentity {
 
     @Serial
@@ -13,6 +15,17 @@ public final class PartnerId extends DomainIdentity {
 
     public PartnerId() {
         super(DOMAIN);
+    }
+
+    public PartnerId(
+        String domain,
+        String value
+    ) {
+        super(DOMAIN, value);
+    }
+
+    public String getValue() {
+        return value();
     }
 
 }

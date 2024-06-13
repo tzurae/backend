@@ -16,6 +16,10 @@ public abstract class ValueObject<T extends Comparable<T>> implements Comparable
         this.value = validate(value);
     }
 
+    protected ValueObject() {
+        this.value = null;
+    }
+
     public static <T extends Comparable<T>> ValueObject<T> of(
         T value,
         Predicate<T> validator

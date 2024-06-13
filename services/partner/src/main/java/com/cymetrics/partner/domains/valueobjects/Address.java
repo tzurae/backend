@@ -1,5 +1,8 @@
 package com.cymetrics.partner.domains.valueobjects;
 
+import lombok.Getter;
+
+@Getter
 public class Address {
 
     final String country;

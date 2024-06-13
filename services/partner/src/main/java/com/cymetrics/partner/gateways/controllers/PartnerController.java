@@ -1,6 +1,10 @@
 package com.cymetrics.partner.gateways.controllers;
 
+import com.cymetrics.partner.applications.PartnerAppService;
+import com.cymetrics.partner.domains.Partner;
 import com.cymetrics.partner.gateways.controllers.dto.CreatePartnerDTO;
+import com.cymetrics.sharedpojo.pojo.JSONResult;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,11 +16,19 @@ import javax.validation.Valid;
 @RequestMapping("/partner")
 public class PartnerController {
 
+    private final PartnerAppService partnerAppService;
+
+    @Autowired
+    public PartnerController(
+        PartnerAppService partnerAppService
+    ) {this.partnerAppService = partnerAppService;}
+
     @PostMapping
-    public String create(
+    public JSONResult<Void> create(
         @Valid @RequestBody CreatePartnerDTO request
     ) {
-        return "hello world";
+        Partner partner = request.toPartner();
+        return partnerAppService.createPartner(partner);
     }
 
 }

@@ -7,7 +7,11 @@ import java.util.function.Predicate;
 
 public class CompanyName extends ValueObject<String> {
 
-    protected CompanyName(String value) {
+    protected CompanyName() {
+        super();
+    }
+
+    public CompanyName(String value) {
         super(value);
     }
 
