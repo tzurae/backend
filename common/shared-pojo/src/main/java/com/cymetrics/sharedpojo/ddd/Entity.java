@@ -1,9 +1,8 @@
 package com.cymetrics.sharedpojo.ddd;
 
-import java.io.Serializable;
 import java.util.Objects;
 
-public abstract class Entity<T extends Serializable> {
+public abstract class Entity<T extends DomainIdentity> {
 
     private T id;
 

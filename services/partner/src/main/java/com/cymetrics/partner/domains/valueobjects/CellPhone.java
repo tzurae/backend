@@ -6,19 +6,15 @@ import java.util.function.Predicate;
 
 public class CellPhone extends ValueObject<String> {
 
-    private static final String PHONE_PATTERN = "^\\+?[0-9. ()-]{7,25}%";
+    private static final String PHONE_PATTERN = "^\\+?[0-9. ()-]{7,25}$";
 
     public CellPhone(String value) {
         super(value);
     }
 
-    public String getValue() {
-        return super.getValue();
-    }
-
     @Override
     protected Predicate<String> validator() {
-        return value -> value != null;
+        return value -> value != null && value.matches(PHONE_PATTERN);
     }
 
 }

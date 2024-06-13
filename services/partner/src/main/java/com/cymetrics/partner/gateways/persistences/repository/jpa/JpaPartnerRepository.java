@@ -1,4 +1,4 @@
-package com.cymetrics.partner.gateways.persistences.repository;
+package com.cymetrics.partner.gateways.persistences.repository.jpa;
 
 import com.cymetrics.partner.gateways.persistences.entities.PartnerEntity;
 import org.springframework.data.jpa.repository.JpaRepository;

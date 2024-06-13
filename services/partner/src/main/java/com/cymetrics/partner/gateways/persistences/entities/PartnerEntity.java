@@ -1,18 +1,22 @@
 package com.cymetrics.partner.gateways.persistences.entities;
 
 import com.cymetrics.sharedpojo.enums.PlatformPermissions;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 
 @Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "partner", schema = "partner")
 public class PartnerEntity {
 
-    @EmbeddedId
+    @Id
     @Column(name = "id")
     private String id;
 

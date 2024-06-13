@@ -2,10 +2,8 @@ package com.cymetrics.partner.domains.valueobjects;
 
 import com.cymetrics.sharedpojo.ddd.ValueObject;
 
-import javax.persistence.Embeddable;
 import java.util.function.Predicate;
 
-@Embeddable
 public class Email extends ValueObject<String> {
 
     private static final String EMAIL_PATTERN = "^\\S+@\\S+\\.\\S+$";

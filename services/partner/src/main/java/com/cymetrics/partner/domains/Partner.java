@@ -6,25 +6,25 @@ import com.cymetrics.sharedpojo.enums.PlatformPermissions;
 import lombok.Builder;
 import lombok.Getter;
 
-@Getter
 @Builder
+@Getter
 public class Partner extends AggregateRoot<PartnerId> {
 
-    private PartnerId partnerId;
+    private final PartnerId partnerId;
 
-    private CompanyName companyName;
+    private final CompanyName companyName;
 
-    private CompanyPhone companyPhone;
+    private final CompanyPhone companyPhone;
 
-    private Address address;
+    private final Address address;
 
-    private TaxId taxId;
+    private final TaxId taxId;
 
-    private ContactPersonInfo contactPersonInfo;
+    private final ContactPersonInfo contactPersonInfo;
 
-    private PlatformPermissions platformPermissions;
+    private final PlatformPermissions platformPermissions;
 
-    private String notes;
+    private final String notes;
 
     public TaxId provideTaxInfoForVerification() {
         return taxId;

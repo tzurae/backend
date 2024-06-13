@@ -1,6 +1,7 @@
 package com.cymetrics.partner.gateways.persistences.mappers;
 
 import com.cymetrics.partner.domains.Partner;
+import com.cymetrics.partner.domains.PartnerFactory;
 import com.cymetrics.partner.domains.valueobjects.*;
 import com.cymetrics.partner.gateways.persistences.entities.PartnerEntity;
 
@@ -11,7 +12,7 @@ public class PartnerMapper {
             return null;
         }
         return PartnerEntity.builder()
-            .id(partner.getPartnerId().getValue())
+            .id(partner.getPartnerId().value())
             .companyName(partner.getCompanyName().getValue())
             .companyPhone(partner.getCompanyPhone().getValue())
             .country(partner.getAddress().getCountry())
@@ -33,27 +34,27 @@ public class PartnerMapper {
         if (entity == null) {
             return null;
         }
-        return Partner.builder()
-            .partnerId(PartnerId.fromString(entity.getId(), PartnerId.class))
-            .companyName(new CompanyName(entity.getCompanyName()))
-            .companyPhone(new CompanyPhone(entity.getCompanyPhone()))
-            .address(new Address(
+        return PartnerFactory.createPartner(
+            PartnerId.fromString(entity.getId(), PartnerId.class),
+            new CompanyName(entity.getCompanyName()),
+            new CompanyPhone(entity.getCompanyPhone()),
+            new Address(
                 entity.getCountry(),
                 entity.getCity(),
                 new ZipCode(entity.getZipcode()),
                 entity.getAddress1(),
                 entity.getAddress2()
-            ))
-            .taxId(new TaxId(entity.getTaxId()))
-            .contactPersonInfo(new ContactPersonInfo(
+            ),
+            new TaxId(entity.getTaxId()),
+            new ContactPersonInfo(
                 entity.getLastName(),
                 entity.getFirstName(),
                 new CellPhone(entity.getCellPhone()),
                 new Email(entity.getEmail())
-            ))
-            .platformPermissions(entity.getPlatformPermissions())
-            .notes(entity.getNotes())
-            .build();
+            ),
+            entity.getPlatformPermissions(),
+            entity.getNotes()
+        );
     }
 
 }

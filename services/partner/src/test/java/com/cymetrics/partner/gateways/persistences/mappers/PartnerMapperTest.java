@@ -1,6 +1,7 @@
 package com.cymetrics.partner.gateways.persistences.mappers;
 
 import com.cymetrics.partner.domains.Partner;
+import com.cymetrics.partner.domains.PartnerFactory;
 import com.cymetrics.partner.domains.valueobjects.*;
 import com.cymetrics.partner.gateways.persistences.entities.PartnerEntity;
 import com.cymetrics.sharedpojo.enums.PlatformPermissions;
@@ -12,16 +13,18 @@ public class PartnerMapperTest {
 
     @Test
     void testToEntity() {
-        Partner partner = Partner.builder()
-            .partnerId(new PartnerId())
-            .companyName(new CompanyName("Test Company"))
-            .companyPhone(new CompanyPhone("1234567890"))
-            .address(new Address("US", "New York", new ZipCode("10001"), "123 Main St", "Apt 4B"))
-            .taxId(new TaxId("123456"))
-            .contactPersonInfo(new ContactPersonInfo("John", "Doe", new CellPhone("+886970878878"), new Email("john.doe@example.com")))
-            .platformPermissions(PlatformPermissions.EAS)
-            .notes("Test notes")
-            .build();
+        Partner partner = PartnerFactory.createPartner(
+            new PartnerId(),
+            new CompanyName("Test Company"),
+            new CompanyPhone("1234567890"),
+            new Address("US", "New York", new ZipCode("10001"), "123 Main St", "Apt 4B"),
+            new TaxId("123456"),
+            new ContactPersonInfo("John", "Doe",
+                                  new CellPhone("+886970878878"), new Email("john.doe@example.com")
+            ),
+            PlatformPermissions.EAS,
+            "Test notes"
+        );
         PartnerEntity entity = PartnerMapper.toEntity(partner);
         assertTrue(entity.getId().startsWith("partner-"));
         assertEquals("Test Company", entity.getCompanyName());
@@ -42,7 +45,6 @@ public class PartnerMapperTest {
 
     @Test
     void testToDomain() {
-        // given
         PartnerEntity entity = PartnerEntity.builder()
             .id("partner-CYISBEST")
             .companyName("companyName")
@@ -60,11 +62,9 @@ public class PartnerMapperTest {
             .platformPermissions(PlatformPermissions.EAS)
             .notes("notes")
             .build();
-        // when
         Partner partner = PartnerMapper.toDomain(entity);
-        // then
         assertNotNull(partner);
-        assertEquals("partner-CYISBEST", partner.getPartnerId().getValue());
+        assertEquals("partner-CYISBEST", partner.getPartnerId().value());
         assertEquals("companyName", partner.getCompanyName().getValue());
         assertEquals("+886978878878", partner.getCompanyPhone().getValue());
         assertEquals("country", partner.getAddress().getCountry());
@@ -79,6 +79,25 @@ public class PartnerMapperTest {
         assertEquals("john.doe@example.com", partner.getContactPersonInfo().getEmail().getValue());
         assertEquals(PlatformPermissions.EAS, partner.getPlatformPermissions());
         assertEquals("notes", partner.getNotes());
+    }
+
+    @Test
+    public void testToEntityWithNullPartnerId() {
+        Partner partner = PartnerFactory.createPartner(
+            null,
+            new CompanyName("Test Company"),
+            new CompanyPhone("1234567890"),
+            new Address("US", "New York", new ZipCode("10001"), "123 Main St", "Apt 4B"),
+            new TaxId("123456"),
+            new ContactPersonInfo("John", "Doe",
+                                  new CellPhone("+886970878878"), new Email("john.doe@example.com")
+            ),
+            PlatformPermissions.EAS,
+            "Test notes"
+        );
+        assertThrows(NullPointerException.class, () -> {
+            PartnerMapper.toEntity(partner);
+        }, "PartnerId cannot be null");
     }
 
 }

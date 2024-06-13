@@ -1,6 +1,5 @@
-package com.cymetrics.partner.domains;
+package com.cymetrics.partner.domains.valueobjects;
 
-import com.cymetrics.partner.domains.valueobjects.PartnerId;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

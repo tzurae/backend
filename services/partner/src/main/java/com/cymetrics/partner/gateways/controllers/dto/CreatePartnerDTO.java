@@ -1,6 +1,7 @@
 package com.cymetrics.partner.gateways.controllers.dto;
 
 import com.cymetrics.partner.domains.Partner;
+import com.cymetrics.partner.domains.PartnerFactory;
 import com.cymetrics.partner.domains.valueobjects.*;
 import com.cymetrics.sharedpojo.enums.PlatformPermissions;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -23,8 +24,10 @@ public class CreatePartnerDTO {
     @Pattern(regexp = "^\\+?[0-9. ()-]{7,25}$", message = "Invalid phone number")
     private String companyPhone;
 
+    @Pattern(regexp = "^[a-zA-Z\\s]+$", message = "contactLastName must contain non-alphabetic characters")
     private String contactLastName;
 
+    @Pattern(regexp = "^[a-zA-Z\\s]+$", message = "contactFirstName must contain non-alphabetic characters")
     private String contactFirstName;
 
     @Pattern(regexp = "^\\+?[0-9. ()-]{7,25}$", message = "Invalid phone number")
@@ -40,12 +43,15 @@ public class CreatePartnerDTO {
 
     @NotNull(message = "Country is required")
     @NotEmpty(message = "Country cannot be empty")
+    @Pattern(regexp = "^[a-zA-Z\\s]+$", message = "city name must not contain alphabetic characters")
     private String country;
 
     @NotNull(message = "tax ID is required")
     @NotEmpty(message = "tax ID cannot be empty")
+    @Pattern(regexp = "^\\d{6,15}$", message = "taxId must only contain alphabetic characters")
     private String taxId;
 
+    @Pattern(regexp = "^[a-zA-Z\\s]+$", message = "city name must not contain alphabetic characters")
     private String city;
 
     @Pattern(regexp = "^[0-9]{5}(?:-[0-9]{4})?$", message = "Invalid postal code")
@@ -58,17 +64,18 @@ public class CreatePartnerDTO {
     private String notes;
 
     public Partner toPartner() {
-        return Partner.builder()
-            .companyName(new CompanyName(companyName))
-            .companyPhone(new CompanyPhone(companyPhone))
-            .address(new Address(country, city, new ZipCode(postalCode), address1, address2))
-            .taxId(new TaxId(taxId))
-            .contactPersonInfo(new ContactPersonInfo(contactLastName, contactFirstName,
-                                                     new CellPhone(contactMobile), new Email(email)
-            ))
-            .platformPermissions(platformPermission)
-            .notes(notes)
-            .build();
+        return PartnerFactory.createPartner(
+            new PartnerId(),
+            new CompanyName(companyName),
+            new CompanyPhone(companyPhone),
+            new Address(country, city, new ZipCode(postalCode), address1, address2),
+            new TaxId(taxId),
+            new ContactPersonInfo(contactLastName, contactFirstName,
+                                  new CellPhone(contactMobile), new Email(email)
+            ),
+            platformPermission,
+            notes
+        );
     }
 
 }

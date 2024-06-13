@@ -2,7 +2,9 @@ package com.cymetrics.sharedpojo.ddd;
 
 import org.n3r.idworker.Sid;
 
-public abstract class DomainIdentity implements Identity<String>, RandomIdentity<String> {
+import java.io.Serializable;
+
+public abstract class DomainIdentity implements Identity<String>, RandomIdentity<String>, Serializable {
 
     private final String value;
 
@@ -21,8 +23,8 @@ public abstract class DomainIdentity implements Identity<String>, RandomIdentity
         String domain,
         String value
     ) {
-        this.value = domain + "-" + value;
         this.domain = domain;
+        this.value = domain + "-" + value;
     }
 
     /**

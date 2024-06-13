@@ -1,12 +1,12 @@
-package com.cymetrics.partner.gateways.factories;
+package com.cymetrics.partner.domains;
 
-import com.cymetrics.partner.domains.Partner;
 import com.cymetrics.partner.domains.valueobjects.*;
 import com.cymetrics.sharedpojo.enums.PlatformPermissions;
 
 public class PartnerFactory {
 
     public static Partner createPartner(
+        PartnerId partnerId,
         CompanyName companyName,
         CompanyPhone companyPhone,
         Address address,
@@ -16,6 +16,14 @@ public class PartnerFactory {
         String notes
     ) {
         return new Partner(
+            partnerId,
+            companyName,
+            companyPhone,
+            address,
+            taxId,
+            contactPersonInfo,
+            platformPermissions,
+            notes
         );
     }
 
